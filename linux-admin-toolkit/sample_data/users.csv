@@ -1,0 +1,6 @@
+username,group
+# sample accounts for bulk creation test
+alice,developers
+bob,developers
+charlie,testers
+diana,admins

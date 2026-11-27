@@ -1,0 +1,30 @@
+Nov 26 08:07:00 ubuntu-server snapd[1020]: error: cannot refresh snap: network timeout
+Nov 26 08:15:00 ubuntu-server systemd-resolved[640]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 10.0.2.3. warning
+Nov 26 08:30:00 ubuntu-server kernel: [ 88.120] usb 1-1: device descriptor read/64, error -71
+Nov 26 08:36:00 ubuntu-server snapd[1020]: error: cannot refresh snap: network timeout
+Nov 26 08:40:00 ubuntu-server NetworkManager[812]: <warn>  [1732600000.1] dhcp4 (enp0s3): request timed out
+Nov 26 08:52:00 ubuntu-server cron[901]: (CRON) INFO (Running @reboot jobs)
+Nov 26 08:54:00 ubuntu-server systemd-resolved[640]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 10.0.2.3. warning
+Nov 26 08:59:00 ubuntu-server CRON[3021]: (root) CMD (/opt/lat/admin-toolkit.sh monitor)
+Nov 26 09:07:00 ubuntu-server snapd[1020]: error: cannot refresh snap: network timeout
+Nov 26 09:19:00 ubuntu-server kernel: [ 88.120] usb 1-1: device descriptor read/64, error -71
+Nov 26 09:24:00 ubuntu-server systemd-resolved[640]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 10.0.2.3. warning
+Nov 26 09:26:00 ubuntu-server systemd[1]: Started Daily apt download activities.
+Nov 26 09:35:00 ubuntu-server systemd[1]: apache2.service: Failed with result 'exit-code'. error
+Nov 26 09:38:00 ubuntu-server snapd[1020]: error: cannot refresh snap: network timeout
+Nov 26 09:41:00 ubuntu-server kernel: [ 88.120] usb 1-1: device descriptor read/64, error -71
+Nov 26 09:48:00 ubuntu-server kernel: [ 12.345] EXT4-fs warning (device sda1): ext4_dx_add_entry: Directory index full
+Nov 26 09:59:00 ubuntu-server systemd[1]: Started Daily apt download activities.
+Nov 26 10:12:00 ubuntu-server CRON[3021]: (root) CMD (/opt/lat/admin-toolkit.sh monitor)
+Nov 26 10:22:00 ubuntu-server snapd[1020]: error: cannot refresh snap: network timeout
+Nov 26 10:28:00 ubuntu-server snapd[1020]: error: cannot refresh snap: network timeout
+Nov 26 10:38:00 ubuntu-server kernel: [ 88.120] usb 1-1: device descriptor read/64, error -71
+Nov 26 10:48:00 ubuntu-server kernel: [ 88.120] usb 1-1: device descriptor read/64, error -71
+Nov 26 10:50:00 ubuntu-server systemd[1]: Started Daily apt download activities.
+Nov 26 10:55:00 ubuntu-server kernel: [ 88.120] usb 1-1: device descriptor read/64, error -71
+Nov 26 11:07:00 ubuntu-server systemd[1]: Started Daily apt download activities.
+Nov 26 11:08:00 ubuntu-server snapd[1020]: error: cannot refresh snap: network timeout
+Nov 26 11:19:00 ubuntu-server systemd-resolved[640]: Using degraded feature set UDP instead of UDP+EDNS0 for DNS server 10.0.2.3. warning
+Nov 26 11:30:00 ubuntu-server kernel: [ 88.120] usb 1-1: device descriptor read/64, error -71
+Nov 26 11:35:00 ubuntu-server systemd[1]: apache2.service: Failed with result 'exit-code'. error
+Nov 26 11:50:00 ubuntu-server snapd[1020]: error: cannot refresh snap: network timeout

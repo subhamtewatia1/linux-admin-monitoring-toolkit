@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Health report ubuntu</title>
+<style>body{font-family:sans-serif;margin:2em;background:#f4f6f8}pre{background:#1e1e1e;color:#dcdcdc;padding:1em;border-radius:6px;overflow:auto}h1{color:#2b4c7e}</style></head><body>
+<h1>System Health Report &ndash; ubuntu</h1><p>Generated 2026-11-27 04:33:13</p><pre>
+LINUX ADMIN TOOLKIT - SYSTEM HEALTH REPORT
+Generated: 2026-11-27 04:33:10   Host: ubuntu
+
+==================================================
+  SYSTEM INFORMATION
+==================================================
+Hostname         : ubuntu
+OS               : Ubuntu 24.04.5 LTS
+Kernel           : 7.0.0-31-generic
+Architecture     : aarch64
+CPU              : Apple
+CPU cores        : 4
+Memory           : 5.8Gi
+Uptime           : up 17 minutes
+Logged users     : 2
+IP address       : 10.0.2.15
+
+Disk usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/cow            2.9G   54M  2.9G   2% /
+[INFO]  System information collected
+
+==================================================
+  RESOURCE MONITOR  (thresholds: CPU 80% | MEM 80% | DISK 85%)
+==================================================
+CPU      [....................]   2%  OK
+Memory   [#####...............]  25%  OK
+Load     0.29 0.16 0.11 (1/5/15 min)
+
+Disk partitions:
+/                    [....................]   2%  OK
+[INFO]  Monitoring run finished (1 sample(s))
+
+==================================================
+  SERVICE HEALTH CHECK
+==================================================
+SERVICE                  STATE        ENABLED   
+cron                     active       enabled   
+ssh                      not-installed -         
+systemd-journald         active       static    
+systemd-resolved         active       enabled   
+NetworkManager           active       enabled   
+
+Failed units on this system:
+  none
+[INFO]  Service check finished
+
+==================================================
+  NETWORK STATUS
+==================================================
+Interfaces:
+  lo               UNKNOWN        127.0.0.1/8 ::1/128 
+  enp0s8           UP             10.0.2.15/24 fd17:625c:f037:2:3d81:5ddd:92ad:39b/64 fd17:625c:f037:2:a00:27ff:fed0:58b1/64 fe80::a00:27ff:fed0:58b1/64 
+
+Default gateway: 10.0.2.2
+DNS servers:     8.8.8.8 8.8.4.4
+
+Connectivity:
+  8.8.8.8  reachable
+  1.1.1.1  unreachable
+[WARN]  ALERT: Host 1.1.1.1 unreachable
+  DNS lookup ubuntu.com  ok (2620:2d:4000:1::27)
+
+Listening TCP/UDP ports:
+  Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+  udp   UNCONN 0      0            0.0.0.0:5353       0.0.0.0:*          
+  udp   UNCONN 0      0            0.0.0.0:44734      0.0.0.0:*          
+  udp   UNCONN 0      0         127.0.0.54:53         0.0.0.0:*          
+  udp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*          
+  udp   UNCONN 0      0            0.0.0.0:37383      0.0.0.0:*          
+  udp   UNCONN 0      0               [::]:5353          [::]:*          
+  udp   UNCONN 0      0               [::]:55906         [::]:*          
+  tcp   LISTEN 0      4096       127.0.0.1:631        0.0.0.0:*          
+  tcp   LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*          
+  tcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*          
+  tcp   LISTEN 0      4096           [::1]:631           [::]:*          
+[INFO]  Network check finished
+
+==================================================
+  TOP 5 PROCESSES BY CPU
+==================================================
+    PID USER     %CPU %MEM COMMAND
+   2495 ubuntu    6.9  8.7 gnome-shell
+   1969 ubuntu    2.5  3.6 Xorg
+   4572 ubuntu    0.6  0.8 gnome-terminal-
+   1933 ubuntu    0.3  0.2 pipewire
+   5588 ubuntu    0.3  0.0 bash
+
+==================================================
+  TOP 5 PROCESSES BY MEMORY
+==================================================
+    PID USER     %CPU %MEM COMMAND
+   2495 ubuntu    6.9  8.7 gnome-shell
+   1969 ubuntu    2.5  3.6 Xorg
+   3724 ubuntu    0.0  1.9 snapd-desktop-i
+   3246 ubuntu    0.0  1.8 xdg-desktop-por
+   2530 ubuntu    0.0  1.6 mutter-x11-fram
+
+Total processes: 230   Zombies: 0
+
+Recent alerts:
+[2026-11-27 04:30:10] ALERT Disk /cdrom (/dev/sr0) at 100% &gt;= 85%
+[2026-11-27 04:30:13] ALERT Disk /cdrom (/dev/sr0) at 100% &gt;= 85%
+[2026-11-27 04:30:16] ALERT Disk /cdrom (/dev/sr0) at 100% &gt;= 85%
+[2026-11-27 04:31:11] ALERT CPU usage 1% &gt;= 1%
+[2026-11-27 04:31:11] ALERT Memory usage 25% &gt;= 20%
+[2026-11-27 04:31:45] ALERT Possible brute force from 198.51.100.23 (6 failed logins)
+[2026-11-27 04:31:45] ALERT Possible brute force from 203.0.113.45 (9 failed logins)
+[2026-11-27 04:32:44] ALERT Host 1.1.1.1 unreachable
+[2026-11-27 04:33:13] ALERT Host 1.1.1.1 unreachable
+</pre></body></html>

@@ -1,0 +1,9 @@
+[2026-11-27 04:30:10] ALERT Disk /cdrom (/dev/sr0) at 100% >= 85%
+[2026-11-27 04:30:13] ALERT Disk /cdrom (/dev/sr0) at 100% >= 85%
+[2026-11-27 04:30:16] ALERT Disk /cdrom (/dev/sr0) at 100% >= 85%
+[2026-11-27 04:31:11] ALERT CPU usage 1% >= 1%
+[2026-11-27 04:31:11] ALERT Memory usage 25% >= 20%
+[2026-11-27 04:31:45] ALERT Possible brute force from 198.51.100.23 (6 failed logins)
+[2026-11-27 04:31:45] ALERT Possible brute force from 203.0.113.45 (9 failed logins)
+[2026-11-27 04:32:44] ALERT Host 1.1.1.1 unreachable
+[2026-11-27 04:33:13] ALERT Host 1.1.1.1 unreachable

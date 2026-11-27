@@ -1,0 +1,46 @@
+[2026-11-27 04:30:05] [INFO ] System information collected
+[2026-11-27 04:30:10] [WARN ] ALERT: Disk /cdrom (/dev/sr0) at 100% >= 85%
+[2026-11-27 04:30:13] [WARN ] ALERT: Disk /cdrom (/dev/sr0) at 100% >= 85%
+[2026-11-27 04:30:16] [WARN ] ALERT: Disk /cdrom (/dev/sr0) at 100% >= 85%
+[2026-11-27 04:30:16] [INFO ] Monitoring run finished (3 sample(s))
+[2026-11-27 04:30:41] [INFO ] System information collected
+[2026-11-27 04:30:53] [INFO ] Monitoring run finished (3 sample(s))
+[2026-11-27 04:31:11] [WARN ] ALERT: CPU usage 1% >= 1%
+[2026-11-27 04:31:11] [WARN ] ALERT: Memory usage 25% >= 20%
+[2026-11-27 04:31:11] [INFO ] Monitoring run finished (1 sample(s))
+[2026-11-27 04:31:17] [INFO ] Group developers created
+[2026-11-27 04:31:17] [INFO ] User alice created (group developers); temporary password: tgt4WGOKs9
+[2026-11-27 04:31:17] [INFO ] User bob created (group developers); temporary password: Q3PKLDSP7d
+[2026-11-27 04:31:17] [INFO ] Group testers created
+[2026-11-27 04:31:17] [INFO ] User charlie created (group testers); temporary password: l8gWY7nRAW
+[2026-11-27 04:31:17] [INFO ] Group admins created
+[2026-11-27 04:31:17] [INFO ] User diana created (group admins); temporary password: 55ShgG4npi
+[2026-11-27 04:31:17] [INFO ] Bulk creation processed 4 user(s)
+[2026-11-27 04:31:26] [INFO ] User bob locked
+[2026-11-27 04:31:35] [INFO ] Backup created: backup_20261127_043135.tar.gz (4.0K)
+[2026-11-27 04:31:36] [INFO ] Backup created: backup_20261127_043136.tar.gz (4.0K)
+[2026-11-27 04:31:37] [INFO ] Verification: 2 ok, 0 corrupted
+[2026-11-27 04:31:37] [INFO ] Restored backup_20261127_043136.tar.gz into /tmp/restore_test
+[2026-11-27 04:31:45] [WARN ] ALERT: Possible brute force from 198.51.100.23 (6 failed logins)
+[2026-11-27 04:31:45] [WARN ] ALERT: Possible brute force from 203.0.113.45 (9 failed logins)
+[2026-11-27 04:31:45] [INFO ] Log analysis done (sample_data/auth.log)
+[2026-11-27 04:32:06] [INFO ] User bob locked
+[2026-11-27 04:32:17] [INFO ] Service check finished
+[2026-11-27 04:32:23] [INFO ] Network check finished
+[2026-11-27 04:32:33] [INFO ] Cleanup done, freed 0 MB
+[2026-11-27 04:32:41] [INFO ] System information collected
+[2026-11-27 04:32:42] [INFO ] Monitoring run finished (1 sample(s))
+[2026-11-27 04:32:42] [INFO ] Service check finished
+[2026-11-27 04:32:44] [WARN ] ALERT: Host 1.1.1.1 unreachable
+[2026-11-27 04:32:44] [INFO ] Network check finished
+[2026-11-27 04:32:44] [INFO ] Health report generated: health_report_20261127_043241.txt
+[2026-11-27 04:33:10] [INFO ] System information collected
+[2026-11-27 04:33:11] [INFO ] Monitoring run finished (1 sample(s))
+[2026-11-27 04:33:11] [INFO ] Service check finished
+[2026-11-27 04:33:13] [WARN ] ALERT: Host 1.1.1.1 unreachable
+[2026-11-27 04:33:13] [INFO ] Network check finished
+[2026-11-27 04:33:13] [INFO ] Health report generated: health_report_20261127_043310.txt
+[2026-11-27 04:33:23] [INFO ] Cron jobs installed (monitor every 10 min, backup 02:00, report 08:00)
+[2026-11-27 04:33:30] [INFO ] System information collected
+[2026-11-27 04:38:48] [INFO ] System information collected
+[2026-11-27 04:40:02] [INFO ] Monitoring run finished (1 sample(s))

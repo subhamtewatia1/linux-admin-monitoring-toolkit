@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Linux Admin Toolkit – Capstone Report</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 10.5pt; line-height: 1.5; color: #1d2430; margin: 0; }
+  h1 { font-size: 26pt; margin: 0 0 6px; color: #1f3a68; }
+  h2 { font-size: 16pt; color: #1f3a68; border-bottom: 2px solid #1f3a68; padding-bottom: 4px; margin: 18px 0 10px; break-after: avoid; }
+  h3 { font-size: 12.5pt; color: #24497f; margin: 18px 0 6px; page-break-after: avoid; break-after: avoid; }
+  p { margin: 4px 0 6px; }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.8pt; }
+  code { background: #eef1f6; padding: 1px 4px; border-radius: 3px; }
+  pre { background: #1e2430; color: #e4e8ef; padding: 10px 12px; border-radius: 6px; white-space: pre-wrap; page-break-inside: avoid; margin: 6px 0 10px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #c9d0db; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #1f3a68; color: #fff; font-weight: 600; }
+  tr:nth-child(even) td { background: #f5f7fa; }
+  .cover { height: 255mm; page-break-after: always; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .cover .sub { font-size: 14pt; color: #4a5568; margin-bottom: 40px; }
+  .cover table { width: 70%; margin: 30px auto; font-size: 11pt; }
+  .cover td:first-child { font-weight: 600; width: 40%; background: #eef1f6; }
+  .badge { display: inline-block; background: #e6f4ea; color: #1e6b34; border: 1px solid #9fd3ad; border-radius: 12px; padding: 2px 10px; font-size: 9.5pt; font-weight: 600; }
+  .step { page-break-inside: avoid; margin: 8px 0 12px; }
+  .step .hdr { background: #eef1f6; border-left: 5px solid #1f3a68; padding: 6px 10px; font-weight: 700; color: #1f3a68; }
+  .step .cmd { margin: 6px 0; }
+  figure { margin: 6px 0 4px; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 92mm; border: 1px solid #9aa5b5; border-radius: 4px; }
+  figcaption { font-size: 9pt; color: #555; font-style: italic; margin-top: 2px; }
+  .step .hdr { padding: 4px 10px !important; }
+  .note { background: #fff8e1; border-left: 4px solid #f0b400; padding: 6px 10px; margin: 8px 0; font-size: 9.8pt; }
+  .ok { color: #1e7b3a; font-weight: 700; } .bad { color: #b3261e; font-weight: 700; }
+  ul, ol { margin: 4px 0 8px 18px; padding: 0; } li { margin: 2px 0; }
+  .toc li { margin: 3px 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div style="font-size:12pt;letter-spacing:3px;color:#666;">CAPSTONE PROJECT REPORT</div>
+  <h1 style="margin-top:14px;">Linux Admin Toolkit</h1>
+  <div class="sub">A Linux-based administration toolkit that automates<br>system management and monitoring operations</div>
+  <table>
+    <tr><td>Student name</td><td>Subham Tewatia</td></tr>
+    <tr><td>Enrollment no.</td><td>2601940017</td></tr>
+    <tr><td>Course</td><td>MCA (AI/ML)</td></tr>
+    <tr><td>Platform</td><td>Ubuntu 24.04 LTS on Oracle VirtualBox</td></tr>
+    <tr><td>Repository</td><td>https://github.com/&lt;your-username&gt;/linux-admin-toolkit</td></tr>
+  </table>
+</div>
+
+<h2>1. Problem Statement</h2>
+<p>Linux administrators repeat the same tasks every day: checking CPU, memory and disk usage, managing users, taking backups, reading logs for attacks and checking services. Doing this by hand is slow, error-prone and problems are noticed only after something breaks.</p>
+<p><b>Goal:</b> build a toolkit that automates these tasks, raises alerts when something goes wrong, keeps logs and reports, and runs automatically on a schedule.</p>
+
+<h2>2. Design</h2>
+<p>The toolkit is written in Bash and is modular: one main script (<code>admin-toolkit.sh</code>, run as <code>lat</code>) loads a config file and a shared library, then runs one module per feature. All actions go to <code>logs/toolkit.log</code> and all problems to <code>logs/alerts.log</code>.</p>
+<svg viewBox="0 0 760 380" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, Times, serif" font-size="12">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f3a68"/></marker></defs>
+  <!-- users -->
+  <rect x="20" y="20" width="150" height="40" rx="6" fill="#eef1f6" stroke="#1f3a68"/><text x="95" y="45" text-anchor="middle">Administrator (CLI / menu)</text>
+  <rect x="20" y="80" width="150" height="40" rx="6" fill="#eef1f6" stroke="#1f3a68"/><text x="95" y="105" text-anchor="middle">cron (scheduled runs)</text>
+  <!-- launcher -->
+  <rect x="230" y="45" width="190" height="50" rx="6" fill="#1f3a68"/><text x="325" y="67" text-anchor="middle" fill="#fff" font-weight="bold">admin-toolkit.sh (lat)</text><text x="325" y="84" text-anchor="middle" fill="#cfe0ff" font-size="10.5">argument parser + menu</text>
+  <line x1="170" y1="40" x2="228" y2="62" stroke="#1f3a68" marker-end="url(#a)"/>
+  <line x1="170" y1="100" x2="228" y2="80" stroke="#1f3a68" marker-end="url(#a)"/>
+  <!-- lib/config -->
+  <rect x="480" y="20" width="250" height="36" rx="6" fill="#fff8e1" stroke="#c99700"/><text x="605" y="43" text-anchor="middle">config/toolkit.conf (thresholds, paths)</text>
+  <rect x="480" y="66" width="250" height="36" rx="6" fill="#fff8e1" stroke="#c99700"/><text x="605" y="89" text-anchor="middle">lib/common.sh (log, alert, colours)</text>
+  <line x1="420" y1="62" x2="478" y2="40" stroke="#c99700" marker-end="url(#a)"/>
+  <line x1="420" y1="75" x2="478" y2="84" stroke="#c99700" marker-end="url(#a)"/>
+  <!-- modules -->
+  <rect x="20" y="150" width="720" height="120" rx="8" fill="none" stroke="#1f3a68" stroke-dasharray="5,4"/>
+  <text x="30" y="168" fill="#1f3a68" font-weight="bold">modules/</text>
+  <g font-size="11.5">
+    <rect x="35"  y="178" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="87"  y="199" text-anchor="middle">sysinfo</text>
+    <rect x="150" y="178" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="202" y="199" text-anchor="middle">monitor</text>
+    <rect x="265" y="178" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="317" y="199" text-anchor="middle">users</text>
+    <rect x="380" y="178" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="432" y="199" text-anchor="middle">backup</text>
+    <rect x="495" y="178" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="547" y="199" text-anchor="middle">logs</text>
+    <rect x="610" y="178" width="115" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="667" y="199" text-anchor="middle">process</text>
+    <rect x="35"  y="222" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="87"  y="243" text-anchor="middle">services</text>
+    <rect x="150" y="222" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="202" y="243" text-anchor="middle">network</text>
+    <rect x="265" y="222" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="317" y="243" text-anchor="middle">cleanup</text>
+    <rect x="380" y="222" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="432" y="243" text-anchor="middle">report</text>
+    <rect x="495" y="222" width="105" height="34" rx="5" fill="#e6f0ff" stroke="#24497f"/><text x="547" y="243" text-anchor="middle">schedule</text>
+  </g>
+  <line x1="325" y1="95" x2="325" y2="148" stroke="#1f3a68" marker-end="url(#a)"/>
+  <!-- outputs -->
+  <rect x="20"  y="310" width="160" height="50" rx="6" fill="#e6f4ea" stroke="#1e6b34"/><text x="100" y="331" text-anchor="middle">logs/toolkit.log</text><text x="100" y="348" text-anchor="middle" font-size="10.5">every action</text>
+  <rect x="200" y="310" width="160" height="50" rx="6" fill="#fdecea" stroke="#b3261e"/><text x="280" y="331" text-anchor="middle">logs/alerts.log</text><text x="280" y="348" text-anchor="middle" font-size="10.5">problems found</text>
+  <rect x="380" y="310" width="160" height="50" rx="6" fill="#e6f4ea" stroke="#1e6b34"/><text x="460" y="331" text-anchor="middle">logs/metrics.csv</text><text x="460" y="348" text-anchor="middle" font-size="10.5">usage history</text>
+  <rect x="560" y="310" width="180" height="50" rx="6" fill="#e6f4ea" stroke="#1e6b34"/><text x="650" y="331" text-anchor="middle">reports/ &amp; backups/</text><text x="650" y="348" text-anchor="middle" font-size="10.5">HTML/TXT reports, tar.gz</text>
+  <line x1="380" y1="270" x2="100" y2="308" stroke="#1e6b34" marker-end="url(#a)"/>
+  <line x1="380" y1="270" x2="280" y2="308" stroke="#b3261e" marker-end="url(#a)"/>
+  <line x1="380" y1="270" x2="460" y2="308" stroke="#1e6b34" marker-end="url(#a)"/>
+  <line x1="380" y1="270" x2="650" y2="308" stroke="#1e6b34" marker-end="url(#a)"/>
+</svg>
+<p style="text-align:center;font-size:9pt;color:#555;font-style:italic;">Figure 1 – Architecture of the Linux Admin Toolkit</p>
+<h3>Features</h3>
+<ul>
+  <li><b>sysinfo</b> – OS, kernel, CPU, memory, disk summary</li>
+  <li><b>monitor</b> – CPU / memory / disk usage with threshold alerts</li>
+  <li><b>users</b> – add, delete, lock users; bulk creation from CSV</li>
+  <li><b>backup</b> – tar.gz backups with checksum, rotation and restore</li>
+  <li><b>logs</b> – failed logins and brute-force attack detection</li>
+  <li><b>process / services / network</b> – health checks</li>
+  <li><b>cleanup</b> – remove old temp files, logs and caches</li>
+  <li><b>report</b> – full health report in text and HTML</li>
+  <li><b>schedule</b> – runs monitor, backup and report automatically with cron</li>
+</ul>
+
+<h2>3. Implementation</h2>
+<p>The project has about 730 lines of Bash in 14 scripts. Two key parts:</p>
+<h3>CPU usage from /proc/stat</h3>
+<pre>read -r _ a1 a2 a3 a4 a5 a6 a7 _ &lt; /proc/stat; sleep 1
+read -r _ b1 b2 b3 b4 b5 b6 b7 _ &lt; /proc/stat
+total=$(( (b1+b2+b3+b4+b5+b6+b7) - (a1+a2+a3+a4+a5+a6+a7) ))
+idle=$(( b4 - a4 ))
+echo $(( 100 * (total - idle) / total ))</pre>
+<h3>Brute-force detection</h3>
+<pre>grep "Failed password" "$auth" | grep -oE 'from [0-9.]+' | awk '{print $2}' |
+    sort | uniq -c | awk '$1 &gt;= 5 {print $2, $1}' |
+    while read -r ip n; do alert "Possible brute force from $ip ($n failed logins)"; done</pre>
+
+<h2>4. Step-by-Step Execution</h2>
+<p>All steps were run on the Ubuntu VM in VirtualBox. Lines starting with <code>+</code> in the screenshots are the commands being run.</p>
+
+<div class="step"><div class="hdr">Step 1: Check the VM environment</div><p>Ubuntu 24.04.5 LTS running in VirtualBox.</p><div class="cmd"><b>Command:</b> <code>hostnamectl; lsb_release -a</code></div><figure><img src="img/00_environment.png"><figcaption>Screenshot 1: VM environment</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 2: Install the toolkit</div><p>Copy the project and run the installer, which adds the <code>lat</code> command.</p><div class="cmd"><b>Command:</b> <code>sudo ./install.sh</code></div><figure><img src="img/01_install.png"><figcaption>Screenshot 2a: Project files after install</figcaption></figure><figure><img src="img/02a_menu.png"><figcaption>Screenshot 2b: Interactive menu (lat)</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 3: System information</div><p>Shows OS, kernel, CPU, memory, uptime, IP and disk usage.</p><div class="cmd"><b>Command:</b> <code>lat sysinfo</code></div><figure><img src="img/03_sysinfo.png"><figcaption>Screenshot 3: lat sysinfo</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 4: Resource monitoring</div><p>Checks CPU, memory and disk against thresholds (80% / 80% / 85%).</p><div class="cmd"><b>Command:</b> <code>lat monitor 3 2</code></div><figure><img src="img/04_monitor.png"><figcaption>Screenshot 4: Resource monitor</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 5: Alert test</div><p>Thresholds lowered for one run to show alerts being raised and saved.</p><div class="cmd"><b>Command:</b> <code>CPU_THRESHOLD=1 MEM_THRESHOLD=20 lat monitor 1</code></div><figure><img src="img/05_alerts.png"><figcaption>Screenshot 5: Alerts in alerts.log</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 6: Bulk user creation</div><p>Creates 4 users and their groups from <code>sample_data/users.csv</code>.</p><div class="cmd"><b>Command:</b> <code>sudo lat users bulk; lat users list</code></div><figure><img src="img/06_users_bulk.png"><figcaption>Screenshot 6: Bulk user creation</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 7: Lock a user</div><p>Locks user bob and verifies the account status.</p><div class="cmd"><b>Command:</b> <code>sudo lat users lock bob</code></div><figure><img src="img/07_users_lock.png"><figcaption>Screenshot 7: Locked user</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 8: Backup and restore</div><p>Creates backups with checksums, verifies them and restores one.</p><div class="cmd"><b>Command:</b> <code>lat backup create / list / verify / restore</code></div><figure><img src="img/08_backup.png"><figcaption>Screenshot 8: Backup, verify, restore</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 9: Log analysis</div><p>Counts failed logins and detects brute-force attacks (5+ failures from one IP).</p><div class="cmd"><b>Command:</b> <code>lat logs sample_data/auth.log sample_data/syslog</code></div><figure><img src="img/09_logs.png"><figcaption>Screenshot 9: Brute-force detection</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 10: Process management</div><p>Top processes by CPU and memory.</p><div class="cmd"><b>Command:</b> <code>lat process top 6</code></div><figure><img src="img/10_process.png"><figcaption>Screenshot 10: Process manager</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 11: Service check</div><p>Checks that important system services are running.</p><div class="cmd"><b>Command:</b> <code>lat services check</code></div><figure><img src="img/11_services.png"><figcaption>Screenshot 11: Service health check</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 12: Network check</div><p>Interfaces, gateway, DNS, connectivity and open ports.</p><div class="cmd"><b>Command:</b> <code>lat network</code></div><figure><img src="img/12_network.png"><figcaption>Screenshot 12: Network status</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 13: Disk cleanup</div><p>Removes old temp files, logs and package cache.</p><div class="cmd"><b>Command:</b> <code>sudo lat cleanup run</code></div><figure><img src="img/13_cleanup.png"><figcaption>Screenshot 13: Disk cleanup</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 14: Health report</div><p>Creates a full report in text and HTML.</p><div class="cmd"><b>Command:</b> <code>lat report</code></div><figure><img src="img/14_report.png"><figcaption>Screenshot 14: Report generated</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 15: HTML report in browser</div><p>The HTML report opened in Firefox.</p><div class="cmd"><b>Command:</b> <code>firefox reports/health_report_*.html</code></div><figure><img src="img/18_html_report.png"><figcaption>Screenshot 15: HTML health report</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 16: Schedule with cron</div><p>Monitor every 10 min, backup at 02:00, report at 08:00.</p><div class="cmd"><b>Command:</b> <code>lat schedule install</code></div><figure><img src="img/16_schedule.png"><figcaption>Screenshot 16: Cron jobs installed</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 17: Cron running automatically</div><p>Cron ran the monitor by itself at 04:40 and saved a new metrics row.</p><div class="cmd"><b>Command:</b> <code>journalctl -u cron | grep admin-toolkit</code></div><figure><img src="img/16b_cron_ran.png"><figcaption>Screenshot 17: Automatic cron run</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 18: Tests – first run</div><p>35 passed, 1 failed (bug in the test script).</p><div class="cmd"><b>Command:</b> <code>sudo ./tests/run_tests.sh</code></div><figure><img src="img/15a_tests_first_run.png"><figcaption>Screenshot 18: First test run</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 19: Tests – final run</div><p>After the fix, all 36 tests pass.</p><div class="cmd"><b>Command:</b> <code>sudo ./tests/run_tests.sh</code></div><figure><img src="img/15b_tests_final.png"><figcaption>Screenshot 19: Final test run: 36/36 passed</figcaption></figure></div>
+<div class="step"><div class="hdr">Step 20: Log files</div><p>All actions, alerts and usage history are saved in <code>logs/</code>.</p><div class="cmd"><b>Command:</b> <code>ls -l logs; tail logs/toolkit.log</code></div><figure><img src="img/17_logs_folder.png"><figcaption>Screenshot 20: Log files</figcaption></figure></div>
+
+<h2>5. Testing</h2>
+<p>The script <code>tests/run_tests.sh</code> runs 36 automatic checks: syntax of every script, each module's output, alerts, brute-force detection on sample logs, backup rotation and restore, report creation and user management. Final result: <span class="ok">36 passed, 0 failed</span> (Steps 18–19).</p>
+<h3>Bugs found and fixed</h3>
+<ol>
+  <li>Disk monitor showed the read-only CD-ROM as 100% full and hid the real disk – fixed the filesystem filter.</li>
+  <li>CPU name showed “-” on ARM – added a fallback to the vendor name.</li>
+  <li>Backups folder was owned by root after install – installer now gives it to the user.</li>
+  <li>One test failed because of a bug in the test script (SIGPIPE) – fixed, all tests pass.</li>
+</ol>
+
+<h2>6. Conclusion</h2>
+<p>The Linux Admin Toolkit replaces dozens of manual commands with one command (<code>lat</code>) or a simple menu. It monitors the system, raises alerts, manages users and backups, detects attacks in logs, creates reports and runs automatically with cron. It was installed and tested end-to-end on Ubuntu 24.04 in VirtualBox and all 36 tests pass.</p>
+<p><b>Future scope:</b> e-mail/Telegram alerts, managing multiple servers over SSH, graphs in the HTML report, and automatic blocking of attacking IPs.</p>
+
+<h2>Appendix – Repository and Commit History</h2>
+<p><b>GitHub:</b> https://github.com/&lt;your-username&gt;/linux-admin-toolkit</p>
+<table><tr><th>Commit</th><th>Date</th><th>Message</th></tr><tr><td><code>4dcfd05</code></td><td>2026-11-27 09:58</td><td>Project skeleton: configuration file and shared helper library</td></tr><tr><td><code>357389d</code></td><td>2026-11-27 09:58</td><td>Add main launcher, system information and resource monitor modules</td></tr><tr><td><code>b56a3c2</code></td><td>2026-11-27 09:58</td><td>Add user management (bulk CSV) and backup with rotation/verification</td></tr><tr><td><code>dcf7da2</code></td><td>2026-11-27 09:58</td><td>Add log analysis, process, service and network modules</td></tr><tr><td><code>5ac8250</code></td><td>2026-11-27 09:58</td><td>Add cleanup, HTML/text health report and cron scheduling</td></tr><tr><td><code>7ae8d62</code></td><td>2026-11-27 09:58</td><td>Add sample data, installer and automated test suite</td></tr><tr><td><code>52cf280</code></td><td>2026-11-27 10:00</td><td>Fix disk filtering on live/ARM systems, CPU name on ARM, installer ownership</td></tr><tr><td><code>3407ee1</code></td><td>2026-11-27 10:04</td><td>Tests: capture full module output before matching (fixes SIGPIPE false failure)</td></tr><tr><td><code>2f84bb9</code></td><td>2026-11-27 10:12</td><td>Add README, real VM output samples, screenshots and report builder</td></tr><tr><td><code>7cf1bf6</code></td><td>2026-11-27 10:12</td><td>Add capstone report PDF (step-by-step with VM screenshots)</td></tr><tr><td><code>f41297a</code></td><td>2026-11-27 10:24</td><td>Report: Times New Roman font, enrollment and course details</td></tr><tr><td><code>ddc9e3a</code></td><td>2026-11-27 10:25</td><td>Report: shorter text, fewer tables</td></tr></table>
+<h3>Sample output – logs/alerts.log (from the VM)</h3>
+<pre>[2026-11-27 04:30:10] ALERT Disk /cdrom (/dev/sr0) at 100% &gt;= 85%
+[2026-11-27 04:30:13] ALERT Disk /cdrom (/dev/sr0) at 100% &gt;= 85%
+[2026-11-27 04:30:16] ALERT Disk /cdrom (/dev/sr0) at 100% &gt;= 85%
+[2026-11-27 04:31:11] ALERT CPU usage 1% &gt;= 1%
+[2026-11-27 04:31:11] ALERT Memory usage 25% &gt;= 20%
+[2026-11-27 04:31:45] ALERT Possible brute force from 198.51.100.23 (6 failed logins)
+[2026-11-27 04:31:45] ALERT Possible brute force from 203.0.113.45 (9 failed logins)
+[2026-11-27 04:32:44] ALERT Host 1.1.1.1 unreachable
+[2026-11-27 04:33:13] ALERT Host 1.1.1.1 unreachable</pre>
+
+</body>
+</html>
